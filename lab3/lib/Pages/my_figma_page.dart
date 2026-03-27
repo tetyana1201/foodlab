@@ -67,7 +67,9 @@ class MyFygmaPage extends StatelessWidget {
                       width: double.infinity,
                       height: 56,
                       child: ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.pushReplacementNamed(context, '/login');
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFFFF8A00),
                           elevation: 0,

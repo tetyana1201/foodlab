@@ -44,10 +44,24 @@ class HomePage extends StatelessWidget {
                   childAspectRatio: 168 / 193,
                   physics: const BouncingScrollPhysics(),
                   children: [
-                    _buildCategoryCard("Vadapav", "assets/images/vadapav.png"),
-                    _buildCategoryCard("Pasta", "assets/images/pasta.png"),
-                    _buildCategoryCard("Rice", "assets/images/rice.png"),
                     _buildCategoryCard(
+                      context,
+                      "Vadapav",
+                      "assets/images/vadapav.png",
+                      isVadapav: true,
+                    ),
+                    _buildCategoryCard(
+                      context,
+                      "Pasta",
+                      "assets/images/pasta.png",
+                    ),
+                    _buildCategoryCard(
+                      context,
+                      "Rice",
+                      "assets/images/rice.png",
+                    ),
+                    _buildCategoryCard(
+                      context,
                       "Manchrian",
                       "assets/images/manchrian.png",
                     ),
@@ -105,36 +119,49 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  Widget _buildCategoryCard(String title, String imagePath) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(width: 1, color: const Color(0xFFF1F1F1)),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(12.0),
-              child: Image.asset(imagePath, fit: BoxFit.contain),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(bottom: 15),
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Color(0xFF090917),
-                fontSize: 16,
-                fontFamily: 'Poppins',
-                fontWeight: FontWeight.w500,
+  Widget _buildCategoryCard(
+    BuildContext context,
+    String title,
+    String imagePath, {
+    bool isVadapav = false,
+  }) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: () {
+        if (isVadapav) {
+          Navigator.pushNamed(context, '/detailPage');
+        }
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(width: 1, color: const Color(0xFFF1F1F1)),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(12.0),
+                child: Image.asset(imagePath, fit: BoxFit.contain),
               ),
             ),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.only(bottom: 15),
+              child: Text(
+                title,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Color(0xFF090917),
+                  fontSize: 16,
+                  fontFamily: 'Poppins',
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

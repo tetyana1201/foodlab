@@ -51,7 +51,12 @@ class LoginPage extends StatelessWidget {
                       width: double.infinity,
                       height: 56,
                       child: ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.pushReplacementNamed(
+                            context,
+                            '/customTabBar',
+                          );
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFFFF8A00),
                           shape: RoundedRectangleBorder(
@@ -70,20 +75,25 @@ class LoginPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 40),
-                    const Text.rich(
-                      TextSpan(
-                        text: "Don't have an Account? ",
-                        children: [
-                          TextSpan(
-                            text: "Create Account",
-                            style: TextStyle(
-                              color: Color(0xFFFF8A00),
-                              fontWeight: FontWeight.bold,
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pushNamed(context, '/register');
+                      },
+                      child: const Text.rich(
+                        TextSpan(
+                          text: "Don't have an Account? ",
+                          children: [
+                            TextSpan(
+                              text: "Create Account",
+                              style: TextStyle(
+                                color: Color(0xFFFF8A00),
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
+                        style: TextStyle(fontFamily: 'Poppins'),
                       ),
-                      style: TextStyle(fontFamily: 'Poppins'),
                     ),
                     const SizedBox(height: 40),
                   ],

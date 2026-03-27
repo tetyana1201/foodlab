@@ -52,7 +52,12 @@ class RegisterPage extends StatelessWidget {
                       width: double.infinity,
                       height: 56,
                       child: ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.pushReplacementNamed(
+                            context,
+                            '/customTabBar',
+                          );
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFFFF8A00),
                           shape: RoundedRectangleBorder(
@@ -72,20 +77,25 @@ class RegisterPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 40),
 
-                    const Text.rich(
-                      TextSpan(
-                        text: "Already have an Account? ",
-                        children: [
-                          TextSpan(
-                            text: "Log in",
-                            style: TextStyle(
-                              color: Color(0xFFFF8A00),
-                              fontWeight: FontWeight.bold,
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pushNamed(context, '/login');
+                      },
+                      child: const Text.rich(
+                        TextSpan(
+                          text: "Already have an Account? ",
+                          children: [
+                            TextSpan(
+                              text: "Log in",
+                              style: TextStyle(
+                                color: Color(0xFFFF8A00),
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
+                        style: TextStyle(fontFamily: 'Poppins'),
                       ),
-                      style: TextStyle(fontFamily: 'Poppins'),
                     ),
                     const SizedBox(height: 40),
                   ],

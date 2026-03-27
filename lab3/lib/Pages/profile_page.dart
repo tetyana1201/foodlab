@@ -11,10 +11,12 @@ class _ProfilePageState extends State<ProfilePage> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
 
+  double _buttonScale = 1.0;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: Center(
           child: Container(
@@ -56,27 +58,32 @@ class _ProfilePageState extends State<ProfilePage> {
                       const SizedBox(height: 34),
 
                       GestureDetector(
-                        onTap: () {
-                          print("Saved: ${nameController.text}");
-                        },
-                        child: Container(
-                          width: 284,
-                          padding: const EdgeInsets.all(10),
-                          decoration: ShapeDecoration(
-                            color: const Color(0xFFFF8C12),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
+                        onTapDown: (_) => setState(() => _buttonScale = 0.92),
+                        onTapUp: (_) => setState(() => _buttonScale = 1.0),
+                        onTapCancel: () => setState(() => _buttonScale = 1.0),
+                        onTap: () {},
+                        child: AnimatedScale(
+                          scale: _buttonScale,
+                          duration: const Duration(milliseconds: 100),
+                          child: Container(
+                            width: 284,
+                            padding: const EdgeInsets.all(10),
+                            decoration: ShapeDecoration(
+                              color: const Color(0xFFFF8C12),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
                             ),
-                          ),
-                          child: const Text(
-                            'Save Changes',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Color(0xFFFAFAFA),
-                              fontSize: 18,
-                              fontFamily: 'Poppins',
-                              fontWeight: FontWeight.w500,
-                              height: 1.40,
+                            child: const Text(
+                              'Save Changes',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Color(0xFFFAFAFA),
+                                fontSize: 18,
+                                fontFamily: 'Poppins',
+                                fontWeight: FontWeight.w500,
+                                height: 1.40,
+                              ),
                             ),
                           ),
                         ),
@@ -88,31 +95,40 @@ class _ProfilePageState extends State<ProfilePage> {
                 Positioned(
                   left: 84,
                   top: 759,
-                  child: Container(
-                    width: 284,
-                    padding: const EdgeInsets.all(10),
-                    decoration: ShapeDecoration(
-                      color: const Color(0xFFFF8C12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      shadows: const [
-                        BoxShadow(
-                          color: Color(0x3FFF8D12),
-                          blurRadius: 10,
-                          offset: Offset(3, 3),
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.pushNamedAndRemoveUntil(
+                        context,
+                        '/',
+                        (route) => false,
+                      );
+                    },
+                    child: Container(
+                      width: 284,
+                      padding: const EdgeInsets.all(10),
+                      decoration: ShapeDecoration(
+                        color: const Color(0xFFFF8C12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
                         ),
-                      ],
-                    ),
-                    child: const Text(
-                      'Log Out',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Color(0xFFFAFAFA),
-                        fontSize: 18,
-                        fontFamily: 'Poppins',
-                        fontWeight: FontWeight.w500,
-                        height: 1.40,
+                        shadows: const [
+                          BoxShadow(
+                            color: Color(0x3FFF8D12),
+                            blurRadius: 10,
+                            offset: Offset(3, 3),
+                          ),
+                        ],
+                      ),
+                      child: const Text(
+                        'Log Out',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Color(0xFFFAFAFA),
+                          fontSize: 18,
+                          fontFamily: 'Poppins',
+                          fontWeight: FontWeight.w500,
+                          height: 1.40,
+                        ),
                       ),
                     ),
                   ),
@@ -135,6 +151,18 @@ class _ProfilePageState extends State<ProfilePage> {
             selectedItemColor: const Color(0xFFFF8C12),
             unselectedItemColor: const Color(0xFF090917),
             currentIndex: 2,
+            onTap: (index) {
+              if (index == 0) {
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  '/customTabBar',
+                  (route) => false,
+                  arguments: 0,
+                );
+              } else if (index == 1) {
+                Navigator.pushNamed(context, '/detailPage');
+              }
+            },
             items: const [
               BottomNavigationBarItem(
                 icon: Icon(Icons.home_filled, size: 26),

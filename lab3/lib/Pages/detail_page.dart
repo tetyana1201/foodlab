@@ -6,7 +6,7 @@ class DetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: Center(
           child: Container(
@@ -36,12 +36,10 @@ class DetailsPage extends StatelessWidget {
                     ),
                   ),
                 ),
-
                 Positioned(
                   left: 20,
                   top: 437,
                   child: Column(
-                    mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
@@ -52,11 +50,8 @@ class DetailsPage extends StatelessWidget {
                             const Text(
                               'Jumbo Vadapav',
                               style: TextStyle(
-                                color: Color(0xFF090917),
                                 fontSize: 20,
-                                fontFamily: 'Poppins',
                                 fontWeight: FontWeight.w500,
-                                height: 1.40,
                               ),
                             ),
                             const Text(
@@ -64,41 +59,26 @@ class DetailsPage extends StatelessWidget {
                               style: TextStyle(
                                 color: Color(0xFFFF8C12),
                                 fontSize: 20,
-                                fontFamily: 'Poppins',
                                 fontWeight: FontWeight.w500,
-                                height: 1.40,
                               ),
                             ),
                           ],
                         ),
                       ),
-
                       const SizedBox(height: 18),
-
                       const Text(
                         'Details',
                         style: TextStyle(
-                          color: Color(0xFF090917),
                           fontSize: 20,
-                          fontFamily: 'Poppins',
                           fontWeight: FontWeight.w500,
-                          height: 1.40,
                         ),
                       ),
-
                       const SizedBox(height: 12),
-
                       const SizedBox(
                         width: 390,
                         child: Text(
-                          'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Urna, sit scelerisque vestibulum magnis. Auctor dolor, tincidunt enim pharetra.',
-                          style: TextStyle(
-                            color: Color(0xFF090917),
-                            fontSize: 14,
-                            fontFamily: 'Poppins',
-                            fontWeight: FontWeight.w400,
-                            height: 1.40,
-                          ),
+                          'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Urna, sit scelerisque vestibulum magnis.',
+                          style: TextStyle(fontSize: 14, height: 1.4),
                         ),
                       ),
                     ],
@@ -109,48 +89,47 @@ class DetailsPage extends StatelessWidget {
           ),
         ),
       ),
-
       bottomNavigationBar: Container(
         color: Colors.white,
         padding: const EdgeInsets.fromLTRB(53.75, 0, 53.75, 30),
-        child: Theme(
-          data: Theme.of(context).copyWith(
-            canvasColor: Colors.transparent,
-            splashColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-          ),
-          child: BottomNavigationBar(
-            elevation: 0,
-            backgroundColor: Colors.transparent,
-            type: BottomNavigationBarType.fixed,
-            selectedItemColor: const Color(0xFFFF8C12),
-            unselectedItemColor: const Color(0xFF090917),
-            currentIndex: 1,
-            selectedFontSize: 14,
-            unselectedFontSize: 14,
-            selectedLabelStyle: const TextStyle(
-              fontFamily: 'Poppins',
-              fontWeight: FontWeight.w400,
+        child: BottomNavigationBar(
+          elevation: 0,
+          backgroundColor: Colors.transparent,
+          type: BottomNavigationBarType.fixed,
+          selectedItemColor: const Color(0xFFFF8C12),
+          unselectedItemColor: const Color(0xFF090917),
+          currentIndex: 1,
+          onTap: (index) {
+            if (index == 0) {
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                '/customTabBar',
+                (route) => false,
+                arguments: 0,
+              );
+            } else if (index == 2) {
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                '/customTabBar',
+                (route) => false,
+                arguments: 2,
+              );
+            }
+          },
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home_filled, size: 26),
+              label: "Home",
             ),
-            unselectedLabelStyle: const TextStyle(
-              fontFamily: 'Poppins',
-              fontWeight: FontWeight.w400,
+            BottomNavigationBarItem(
+              icon: Icon(Icons.restaurant_menu, size: 26),
+              label: "Categories",
             ),
-            items: const [
-              BottomNavigationBarItem(
-                icon: Icon(Icons.home_filled, size: 26),
-                label: "Home",
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.restaurant_menu, size: 26),
-                label: "Categories",
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.person, size: 26),
-                label: "Profile",
-              ),
-            ],
-          ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.person, size: 26),
+              label: "Profile",
+            ),
+          ],
         ),
       ),
     );
