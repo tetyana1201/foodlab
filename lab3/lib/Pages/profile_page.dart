@@ -138,48 +138,6 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
         ),
       ),
-
-      bottomNavigationBar: Container(
-        color: Colors.white,
-        padding: const EdgeInsets.fromLTRB(53.75, 0, 53.75, 30),
-        child: Theme(
-          data: Theme.of(context).copyWith(canvasColor: Colors.transparent),
-          child: BottomNavigationBar(
-            elevation: 0,
-            backgroundColor: Colors.transparent,
-            type: BottomNavigationBarType.fixed,
-            selectedItemColor: const Color(0xFFFF8C12),
-            unselectedItemColor: const Color(0xFF090917),
-            currentIndex: 2,
-            onTap: (index) {
-              if (index == 0) {
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  '/customTabBar',
-                  (route) => false,
-                  arguments: 0,
-                );
-              } else if (index == 1) {
-                Navigator.pushNamed(context, '/detailPage');
-              }
-            },
-            items: const [
-              BottomNavigationBarItem(
-                icon: Icon(Icons.home_filled, size: 26),
-                label: "Home",
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.restaurant_menu, size: 26),
-                label: "Categories",
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.person, size: 26),
-                label: "Profile",
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

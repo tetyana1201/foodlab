@@ -23,6 +23,21 @@ class DetailsPage extends StatelessWidget {
               children: [
                 Positioned(
                   left: 20,
+                  top: 20,
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.pushNamed(context, '/customTabBar');
+                    },
+                    child: const Icon(
+                      Icons.arrow_back_ios_new,
+                      color: Color(0xFF090917),
+                      size: 24,
+                    ),
+                  ),
+                ),
+
+                Positioned(
+                  left: 20,
                   top: 199,
                   child: Container(
                     width: 390,
@@ -87,49 +102,6 @@ class DetailsPage extends StatelessWidget {
               ],
             ),
           ),
-        ),
-      ),
-      bottomNavigationBar: Container(
-        color: Colors.white,
-        padding: const EdgeInsets.fromLTRB(53.75, 0, 53.75, 30),
-        child: BottomNavigationBar(
-          elevation: 0,
-          backgroundColor: Colors.transparent,
-          type: BottomNavigationBarType.fixed,
-          selectedItemColor: const Color(0xFFFF8C12),
-          unselectedItemColor: const Color(0xFF090917),
-          currentIndex: 1,
-          onTap: (index) {
-            if (index == 0) {
-              Navigator.pushNamedAndRemoveUntil(
-                context,
-                '/customTabBar',
-                (route) => false,
-                arguments: 0,
-              );
-            } else if (index == 2) {
-              Navigator.pushNamedAndRemoveUntil(
-                context,
-                '/customTabBar',
-                (route) => false,
-                arguments: 2,
-              );
-            }
-          },
-          items: const [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home_filled, size: 26),
-              label: "Home",
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.restaurant_menu, size: 26),
-              label: "Categories",
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.person, size: 26),
-              label: "Profile",
-            ),
-          ],
         ),
       ),
     );

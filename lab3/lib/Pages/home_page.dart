@@ -72,50 +72,6 @@ class HomePage extends StatelessWidget {
           ],
         ),
       ),
-
-      bottomNavigationBar: Container(
-        color: Colors.white,
-        padding: const EdgeInsets.fromLTRB(53.75, 0, 53.75, 30),
-        child: Theme(
-          data: Theme.of(context).copyWith(
-            canvasColor: Colors.transparent,
-            splashColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-          ),
-          child: BottomNavigationBar(
-            elevation: 0,
-            backgroundColor: Colors.transparent,
-            type: BottomNavigationBarType.fixed,
-            selectedItemColor: const Color(0xFFFF8C12),
-            unselectedItemColor: const Color(0xFF090917),
-            currentIndex: 0,
-            selectedFontSize: 14,
-            unselectedFontSize: 14,
-            selectedLabelStyle: const TextStyle(
-              fontFamily: 'Poppins',
-              fontWeight: FontWeight.w400,
-            ),
-            unselectedLabelStyle: const TextStyle(
-              fontFamily: 'Poppins',
-              fontWeight: FontWeight.w400,
-            ),
-            items: const [
-              BottomNavigationBarItem(
-                icon: Icon(Icons.home_filled, size: 26),
-                label: "Home",
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.restaurant_menu, size: 26),
-                label: "Categories",
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.person, size: 26),
-                label: "Profile",
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 
