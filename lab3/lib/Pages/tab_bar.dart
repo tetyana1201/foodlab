@@ -41,18 +41,19 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
 
   @override
   Widget build(BuildContext context) {
+    bool isMobile = MediaQuery.of(context).size.width < 600;
+
     return Scaffold(
-      body: Stack(
+      body: Column(
         children: [
-          Center(child: _widgetOptions.elementAt(_selectedIndex)),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: _buildBottomNavigationBar(),
+          if (!isMobile) _buildBottomNavigationBar(),
+          Expanded(
+            child: Center(child: _widgetOptions.elementAt(_selectedIndex)),
           ),
         ],
       ),
+
+      bottomNavigationBar: isMobile ? _buildBottomNavigationBar() : null,
     );
   }
 

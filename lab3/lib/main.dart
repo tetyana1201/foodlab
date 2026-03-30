@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'pages/loading_screen.dart';
 import 'Pages/my_figma_page.dart';
 import 'Pages/login_page.dart';
 import 'Pages/register_page.dart';
@@ -28,7 +28,7 @@ class MyApp extends StatelessWidget {
       initialRoute: '/',
 
       routes: {
-        '/': (context) => const MyFygmaPage(),
+        '/': (context) => const LoadingScreen(),
         '/login': (context) => const LoginPage(),
         '/register': (context) => const RegisterPage(),
         '/customTabBar': (context) => const CustomBottomNavigationBar(),
